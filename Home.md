@@ -23,7 +23,7 @@ Nous allons créer une image docker personnalisée qui correspondra à nos besoi
 - un fichier Dockerfile : wildfly/
 - un fichier entrypoint afin de créer notre propre script d'entrypoint : wildfly/bin/ ce fichier sert à créer des variables qui récupère les informations de la base de donnée indiqué dans le Dockerfile cela évite de les répéter
 - un fichier script ainsi que le fichier cli de config pour paramétrer la connexion à la BDD dans wildfly
-- le jar driver pour la connexion à la base MariaDB ainsi que le fichier module.xml comprenant la comprenant l'import des module pour gérer le javax et le drivers mariaDB : modules/system/layers/base/org/mariadb/driver/main/
+- le jar driver pour la connexion à la base MariaDB ainsi que le fichier module.xml comprenant la déclaration des modules pour gérer le javax et le drivers mariaDB : modules/system/layers/base/org/mariadb/driver/main/
 ainsi que des divers fichiers/scripts nécessaires à cette personnalisation, tout se trouve dans le répertoire wildfly.
 
 Via la commande ```docker build --tag=wildfly-image .``` nous créons notre image puis nous créons le container via ```docker run --name wildfly-cont -it wildfly-image```
