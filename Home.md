@@ -79,3 +79,5 @@ Notre application est basé sur un projet Maven, décomposons le fichier POM :
     </executions>
 </plugin>
 ```
+
+## <a name="apirest">Api REST</a>
