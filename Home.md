@@ -7,7 +7,8 @@ Petit wiki de référence pour ne rien oublier, le but de ce projet créer une a
 
 0. [Docker MariaDB](#mariadbdocker)
 1. [Docker Wildfly](#wildflydocker)
-2. [Api REST](#apirest)
+2. [Projet Eclipse](#pom)
+3. [Api REST](#apirest)
 
 ## <a name="mariadbdocker">Docker MariaDB</a>
 
@@ -30,7 +31,7 @@ Via la commande ```docker build --tag=wildfly-image .``` nous créons notre imag
 
 Pour récupérer l'ip du container : ```docker inspect -f '{{ .NetworkSettings.IPAddress }}' nomducontainer```
 
-## <a name="apirest">Api REST</a>
+## <a name="pom">Projet Eclipse</a>
 
 Notre application est basé sur un projet Maven, décomposons le fichier POM : 
 - Voici l'import du wildfly 10 BOM comprenant : 
