@@ -34,15 +34,7 @@ Pour récupérer l'ip du container : ```docker inspect -f '{{ .NetworkSettings.I
 ## <a name="pom">Projet Eclipse</a>
 
 Notre application est basé sur un projet Maven, décomposons le fichier POM : 
-- Voici l'import du wildfly 10 BOM comprenant : 
-> Java EE stack
-> Hibernate validator / Hibernate search
-> Infinispan Core HotRod
-> Jboss Logging Log4j
-> Jboss security PicketLink
-> RestEasy Async API RESTeasy providers
-> Arquillian Junit
-> Jboss Narania JTS/XTS 
+- Voici l'import du wildfly 11.0.0.final BOM comprenant : [wildfly-javaee7-with-tools-11.0.0.Final](http://central.maven.org/maven2/org/wildfly/bom/wildfly-javaee7-with-tools/11.0.0.Final/wildfly-javaee7-with-tools-11.0.0.Final.pom)
 ```
 <dependencyManagement>
     <dependencies>
