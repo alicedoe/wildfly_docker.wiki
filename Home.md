@@ -31,3 +31,50 @@ Via la commande ```docker build --tag=wildfly-image .``` nous créons notre imag
 Pour récupérer l'ip du container : ```docker inspect -f '{{ .NetworkSettings.IPAddress }}' nomducontainer```
 
 ## <a name="apirest">Api REST</a>
+
+Notre application est basé sur un projet Maven, décomposons le fichier POM : 
+- Voici l'import du wildfly 10 BOM comprenant : 
+> Java EE stack
+> Hibernate validator / Hibernate search
+> Infinispan Core HotRod
+> Jboss Logging Log4j
+> Jboss security PicketLink
+> RestEasy Async API RESTeasy providers
+> Arquillian Junit
+> Jboss Narania JTS/XTS 
+```
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.wildfly.bom</groupId>
+            <artifactId>wildfly-javaee7-with-tools</artifactId>
+            <version>${wildfly.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+- Quand l'application est compilé elle sera déployé sur notre serveur wildfly directement grâce au wildfly-maven-plugin : 
+```
+<plugin>
+    <groupId>org.wildfly.plugins</groupId>
+    <artifactId>wildfly-maven-plugin</artifactId>
+    <version>${wildfly.plugins.version}</version>
+    <executions>
+        <execution>
+            <id>deploy-webapp</id>
+            <phase>install</phase>
+            <goals>
+                <goal>deploy</goal>
+            </goals>
+            <configuration>
+                <hostname>172.17.0.3</hostname>
+                <port>9990</port>   							
+                <username>admin</username>
+                <password>admin</password>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
