@@ -85,4 +85,6 @@ Notre application est basé sur un projet Maven, décomposons le fichier POM :
 	<scope>provided</scope>
    </dependency>
 ```
-Chaque entité a son endpoint qui possède un @ejb authentification & un @ejb response
+Chaque entité a son endpoint qui possède un @ejb authentification chargé de vérifier les droits de l'utilisateur vis à vis de chaque endpoint & un @ejb response pour l'entité charger d'utiliser le service adéquat et renvoyer la réponse
+
+### <a name="cors">Api REST : CORS </a>
