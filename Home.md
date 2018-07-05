@@ -74,7 +74,8 @@ Notre application est basé sur un projet Maven, décomposons le fichier POM :
 
 ## <a name="apirest">Api REST</a>
 
-```<dependency>		    
+```
+   <dependency>		    
         <groupId>org.jboss.resteasy</groupId>
 	<artifactId>resteasy-jaxrs</artifactId>
    </dependency>
