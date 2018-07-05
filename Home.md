@@ -1,4 +1,4 @@
-# Porjet WildFly - JavaEE - Hibernate - Rest : Manuel d'exploitation
+# Porjet WildFly - JavaEE - Jaxrs - Hibernate - Rest : Manuel d'exploitation
 
 Petit wiki de référence pour ne rien oublier, le but de ce projet créer une application basé sur des containers dockers : 
 - Container WildFly : backend API rest / Hibernate
@@ -73,3 +73,15 @@ Notre application est basé sur un projet Maven, décomposons le fichier POM :
 ```
 
 ## <a name="apirest">Api REST</a>
+
+```<dependency>		    
+        <groupId>org.jboss.resteasy</groupId>
+	<artifactId>resteasy-jaxrs</artifactId>
+   </dependency>
+   <dependency>
+	<groupId>org.jboss.spec.javax.ejb</groupId>
+	<artifactId>jboss-ejb-api_3.2_spec</artifactId>
+	<scope>provided</scope>
+   </dependency>
+```
+Chaque entité a son endpoint qui possède un @ejb authentification & un @ejb response
